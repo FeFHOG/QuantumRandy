@@ -12,6 +12,8 @@ Work that depends on this codebase continues in
 
 ---
 
+> llm进步， idea几乎失效 ，代码屎山 ，不维护了
+
 ## Repository Layout
 
 ```
