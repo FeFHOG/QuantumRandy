@@ -362,16 +362,20 @@ def _rel(path: Path) -> str:
 
 
 def _find_sibling_repo(root: Path, repo_name: str) -> Path:
+    names = (repo_name, "RandysLab") if repo_name == "RandysLab-STRICT4H" else (repo_name,)
     for parent in (root, *root.parents):
-        candidate = parent / repo_name
-        if (candidate / ".git").exists() or (candidate / "pyproject.toml").exists():
-            return candidate
+        for name in names:
+            candidate = parent / name
+            if (candidate / ".git").exists() or (candidate / "pyproject.toml").exists():
+                return candidate
     raise FileNotFoundError(f"Could not find sibling repository {repo_name} from {root}")
 
 
 def _find_workspace_root(root: Path) -> Path | None:
     for parent in (root, *root.parents):
-        if (parent / "QuantumRandy").exists() and (parent / "RandysLab-STRICT4H").exists():
+        if (parent / "QuantumRandy").exists() and (
+            (parent / "RandysLab-STRICT4H").exists() or (parent / "RandysLab").exists()
+        ):
             return parent
     return None
 

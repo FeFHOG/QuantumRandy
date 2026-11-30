@@ -1,6 +1,57 @@
 # QuantumRandy Changelog
 
-## Unreleased
+All notable research milestones and engineering changes are recorded here in reverse chronological order.
+
+## 2026-11-29 — Open-source archival preparation
+
+- Add MIT `LICENSE` (`Copyright (c) 2026 QuantumRandy contributors`).
+- Rewrite `README.md` as a research archive summarizing Phase 0–2 results, stack boundaries, and ongoing forward observations.
+- Fix `_find_sibling_repo` / `_find_workspace_root` fallback in `scripts/render_v*.py` for workspaces using `RandysLab/` instead of `RandysLab-STRICT4H/`.
+- Configure `[tool.pytest.ini_options]` in `pyproject.toml`.
+
+## 2026-11-05 — Phase 2 close-out & Phase 1 re-score
+
+- **Phase 2a results** (`docs/PHASE2A_CROSS_SECTIONAL_RESULTS.md`): 11 factors on 922 Binance
+  USD-M perpetuals; no holdout candidate; `taker_7d` is the one robust lead (net Sharpe 1.39,
+  DSR 0.53 — below the 0.95 threshold under pre-committed convention A).
+- **Phase 2b results** (`docs/PHASE2B_CROSS_SECTIONAL_RESULTS.md`): refined taker-flow family;
+  `taker_14d` and `taker_30d` qualify under convention B (DSR 0.990, 0.998). Holdout opened
+  once — both pass sign check on 55 bars (weak evidence, negative holdout rank IC).
+- **Pre-registrations**: `taker_7d` forward observation started 2026-11-06; `taker_30d` forward
+  observation started 2026-11-07. Both run daily via `scripts/xs_forward_taker.py`.
+- **Phase 1 evidence re-score** (`docs/PHASE1_EVIDENCE_RESCORE.md`): mined vs. random comparison
+  finalised; research verdict `no_edge`.
+
+## 2026-07–08 — Research v1.3 paper observation
+
+- `qr_v13_funding_range_norm_001` observed on BTCUSDT 4h from 2026-07-05.
+- Hard stop fired 2026-08-19 at 268 fresh bars (insufficient event density).
+- Observation declared complete 2026-08-24 (300 bars). Verdict:
+  `research_v1_3_paper_observation_fail_return_to_research` (edge not demonstrated).
+- See `docs/RESEARCH_V1_3_PAPER_OBSERVATION_REPORT.md`.
+
+## 2026-07 — Research v1.3 (funding-adjacent scoped re-spec)
+
+- Funding-adjacent candidate family after v1.1 and v1.2 clean negative non-funding results.
+- Survivor family: `qr_v13_funding_range_norm_001`.
+- Paper-observation protocol fixed and committed before observation began.
+
+## 2026-06–07 — Research v1.0–v1.2
+
+- **v1.0**: First Research 1.0 candidate replication gauntlet (v0.9d pending candidates);
+  robustness failures, no admission.
+- **v1.1**: Independent non-funding scoped family replication — clean negative result.
+- **v1.2**: Failure-guided non-funding scoped candidate re-spec after v1.1 negative result —
+  clean negative result.
+
+## 2026-05–06 — Phase 1 evaluation spine and v0.9 candidates
+
+- Phase 1 evaluation spine documented (`docs/PHASE1_EVALUATION_SPINE.md`): frozen holdout
+  from 2026-09-06, sealed data policy, work-item status.
+- v0.9a–d: scoped multi-factor bundle and strict candidate discovery on BTCUSDT 4h.
+- Research 1.0 prerequisite verification: logic-error audit, crypto-native feature-readiness.
+
+## Unreleased (pre-Phase 1 engineering updates)
 
 ### Factor-mining correctness
 
